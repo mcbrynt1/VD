@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question?</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #ffccd5;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .btn {
+            font-size: 20px;
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        .no {
+            background-color: #cccccc;
+            color: black;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bethany, will you be my Valentine? ❤️</h1>
+    <button class="btn yes" onclick="yesClicked()">Yes</button>
+    <button class="btn no" id="noBtn">No</button>
+
+    <script>
+        function yesClicked() {
+            window.location.href = "happy.html";
+        }
+
+        function moveButton() {
+            let x = Math.random() * (window.innerWidth - 100);
+            let y = Math.random() * (window.innerHeight - 50);
+            let noBtn = document.getElementById("noBtn");
+            
+            noBtn.style.position = "absolute";
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        // Make the "No" button move on both desktop (mouseenter) and mobile (touchstart)
+        let noBtn = document.getElementById("noBtn");
+        noBtn.addEventListener("mouseenter", moveButton);
+        noBtn.addEventListener("touchstart", moveButton);
+    </script>
+</body>
+</html>
